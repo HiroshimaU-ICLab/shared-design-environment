@@ -23,6 +23,10 @@ The following three guides describe how to establish and conduct research collab
 | [Technical Integration Guide](SDE_Technical_Integration_Guide.md) | Technical architecture, research asset exchange, process recording, replay, and verification. |
 | [Application Guide for Open-Source IC Design](SDE_Application_Guide_for_Open_Source_IC_Design.md) | Practical application to IC design, including open-source and commercial EDA environments. |
 
+## Client Installer
+
+The [Linux client installer (prototype v0.2)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. It has been validated on a separate client installation on mmred3; see the [field-trial record](client-installer/VALIDATION.md). Forgejo/server setup and automated Record/Replay remain separate work.
+
 ## Getting Started
 
 Start with a research objective, identify existing research capabilities that can contribute to it, and establish only the environment necessary to use them.
