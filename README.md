@@ -1,6 +1,11 @@
+
 # Shared Design Environment (SDE)
 
 **Accelerating Research through the Reuse of Research Capabilities**
+
+## Research Without Boundaries
+
+[**View the one-page SDE overview (PDF)**](SDE_Research_Without_Boundaries.pdf)
 
 The Shared Design Environment (SDE) is a methodology for discovering, understanding, reusing, combining, and selectively improving research capabilities across independent research environments.
 
@@ -10,7 +15,7 @@ SDE is not a new research management platform. It connects existing research env
 
 ## Documentation
 
-The following three guides describe the research methodology, technical integration, and application to integrated circuit design.
+The following three guides describe how to establish and conduct research collaboration using SDE.
 
 | Guide | Description |
 | --- | --- |
