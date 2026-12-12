@@ -1,2 +1,36 @@
-# shared-design-environment
-A methodology for sharing, reusing, and combining research capabilities across independent research environments to reduce Time-to-Goal.
+# Shared Design Environment (SDE)
+
+**Accelerating Research through the Reuse of Research Capabilities**
+
+The Shared Design Environment (SDE) is a methodology for discovering, understanding, reusing, combining, and selectively improving research capabilities across independent research environments.
+
+Its primary objective is to reduce Time-to-Goal by making effective use of existing research assets, tools, and expertise.
+
+SDE is not a new research management platform. It connects existing research environments using established tools and technologies, without requiring participating institutions to adopt identical infrastructure.
+
+## Documentation
+
+The following three guides describe the research methodology, technical integration, and application to integrated circuit design.
+
+| Guide | Description |
+| --- | --- |
+| [Research Collaboration Guide](SDE_Research_Collaboration_Guide.md) | Research principles, collaboration workflow, and Quick Start. Start here. |
+| [Technical Integration Guide](SDE_Technical_Integration_Guide.md) | Technical architecture, research asset exchange, process recording, replay, and verification. |
+| [Application Guide for Open-Source IC Design](SDE_Application_Guide_for_Open_Source_IC_Design.md) | Practical application to IC design, including open-source and commercial EDA environments. |
+
+## Getting Started
+
+Start with a research objective, identify existing research capabilities that can contribute to it, and establish only the environment necessary to use them.
+
+Improve the environment only when actual research reveals a necessary gap.
+
+## Current Version
+
+Version 0.8
+
+The documentation provides a baseline for research collaboration. Future improvements will be driven by actual research needs and practical experience.
+
+## Maintained by
+
+Fujishima Laboratory  
+Hiroshima University, Japan
