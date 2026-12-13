@@ -25,21 +25,27 @@ The following three guides describe how to establish and conduct research collab
 
 ## Client Installer
 
-The [Linux client installer (prototype v0.2)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. It has been validated on a separate client installation on mmred3; see the [field-trial record](client-installer/VALIDATION.md). Automated Record/Replay remains separate work.
+The [Linux client installer (prototype v0.3)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. The v0.1 installation and SVD workflow were tested on mmred3; v0.2 identity setup was mock-tested, and v0.3 SSH username support awaits target validation. See the [field-trial record](client-installer/VALIDATION.md). Automated Record/Replay remains separate work.
 
 ## Server Installer
 
-The [Apptainer server installer (validation candidate v0.3)](server-installer/README.md) prepares an isolated, rootless Forgejo-aneksajo service. Git and git-annex/DataLad transfer were verified on a real host with v0.2; see the [validation record](server-installer/VALIDATION.md). Fresh v0.3 startup and production deployment remain unverified.
+The [Apptainer server installer (validation candidate v0.4)](server-installer/README.md) prepares an isolated, rootless Forgejo-aneksajo service. Git and git-annex/DataLad transfer were verified on a real host with v0.2; see the [validation record](server-installer/VALIDATION.md). Fresh v0.3/v0.4 startup and production deployment remain unverified.
 
 ## Getting Started
 
 Start with a research objective, identify existing research capabilities that can contribute to it, and establish only the environment necessary to use them.
 
-Improve the environment only when actual research reveals a necessary gap.
+Choose the minimum installation route:
+
+- Reuse existing suitable clients and authorized repository/content storage without installing anything.
+- If clients are missing, use the optional Client Installer or supported official installation methods.
+- If a new self-hosted service is necessary, use the Server Installer for isolated evaluation; production networking and service management require site-specific configuration. Install clients only if needed.
+
+Neither installer installs EDA or PDKs, and automated Record/Replay is separate work. Begin with the Research Collaboration Guide and use the Technical Integration Guide for technical choices. Improve the environment only when actual research reveals a necessary gap.
 
 ## Current Version
 
-Version 0.8
+Version 0.9
 
 The documentation provides a baseline for research collaboration. Future improvements will be driven by actual research needs and practical experience.
 
