@@ -1,6 +1,6 @@
 # SDE — Application Guide for Open-Source IC Design
 
-Shared Design Environment | Version 0.8 | 2026-12-12
+Shared Design Environment | Version 0.9 | 2026-12-13
 
 Use this guide with the [Research Collaboration Guide](SDE_Research_Collaboration_Guide.md) and [Technical Integration Guide](SDE_Technical_Integration_Guide.md). It describes IC-specific integration, not a replacement for EDA manuals.
 
@@ -22,6 +22,8 @@ flowchart LR
  E --> S[Circuit / layout / EM tools]
  S -->|Results| W
 ```
+
+If the required recording clients are missing, the optional [SDE Client Installer](client-installer/README.md) prepares Git, DataLad, git-annex and uv in a separate Apptainer environment. It does not install IIC-OSIC-TOOLS, commercial EDA, PDKs or Apptainer itself. Reuse existing clients where suitable. When the recording client and EDA run in separate environments, configure an approved common persistent project directory and verify both see the same inputs and outputs; the installer does not automatically integrate the EDA launcher.
 
 Keep the research workspace persistent across container restarts. Use the upstream launcher configuration (README section 4.4) to expose the required project directory to the design tools. The recording client and the EDA process must refer to the same project files and outputs. Record the actual mount mapping, working directory, image identity, launcher revision, PDK version and relevant tool versions. Keep the PDK installation separate from the research repository; document its required version and installation source. Exclude restricted directories and credentials from externally connected workspaces.
 
