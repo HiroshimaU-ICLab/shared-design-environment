@@ -15,3 +15,7 @@ User-supplied terminal logs: CentOS 7, existing Apptainer 1.3.2. User-owned inst
 First entry now checks and prompts for missing Git identity inside the isolated home, before opening the shell. Existing identity is preserved. No dependency or package lock changes. The revised entry script requires target-side confirmation.
 
 Local 0.2 checks: Bash syntax passed; mocked Apptainer with real Git and a pre-existing dummy SSH key confirmed first-entry identity creation and second entry without prompts. Real Apptainer execution of revised script not tested.
+
+## 0.3 interface change
+
+The installer now accepts --ssh-user (default git), persists SDE_SSH_USER, and uses it when creating a new SSH configuration. Existing configurations are preserved. The package locks are unchanged. This change is not yet validated on a real host; the 0.1 field trial and 0.2 mock tests do not establish 0.3 execution.
