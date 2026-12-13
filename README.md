@@ -51,5 +51,5 @@ The documentation provides a baseline for research collaboration. Future improve
 
 ## Maintained by
 
-Fujishima Laboratory  
+Integrated Systems Laboratory  
 Hiroshima University, Japan
