@@ -72,7 +72,7 @@ dd if=/dev/urandom of=test-data.bin bs=1M count=64
 sha256sum test-data.bin
 git annex add test-data.bin
 git commit -m 'Add annex test data'
-git push origin main
+git push origin HEAD
 git annex copy --to=origin test-data.bin
 git annex sync origin
 git annex whereis test-data.bin
