@@ -88,4 +88,4 @@ datalad get test-data.bin
 sha256sum test-data.bin
 ```
 
-Compare hashes. Restart Forgejo and repeat with a fresh receiver directory. The installer now omits JWT_SECRET and LFS_JWT_SECRET to delegate key generation to Forgejo. Fresh startup must verify this change. v0.4 also replaces lab-specific port and path exclusions with general existing-directory and listening-port checks. Neither v0.3 nor v0.4 has completed a fresh real-host trial. Do not overwrite existing installations.
+Compare hashes. Restart Forgejo and repeat with a fresh receiver directory. The installer now omits JWT_SECRET and LFS_JWT_SECRET to delegate key generation to Forgejo. Fresh v0.4 startup confirmed automatic key generation. v0.4 also replaces lab-specific port and path exclusions with general existing-directory and listening-port checks. The v0.4 real-host trial confirmed installation, startup on alternate ports, SSH authentication and DataLad clone with client v0.3. See [VALIDATION.md](VALIDATION.md). Git push, annex transfer and restart were not repeated with v0.4; v0.3 was not separately tested. Do not overwrite existing installations.
