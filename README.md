@@ -25,11 +25,11 @@ The following three guides describe how to establish and conduct research collab
 
 ## Client Installer
 
-The [Linux client installer (prototype v0.3)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. The v0.1 installation and SVD workflow were tested on mmred3; v0.2 identity setup was mock-tested, and v0.3 SSH username support awaits target validation. See the [field-trial record](client-installer/VALIDATION.md). Automated Record/Replay remains separate work.
+The [Linux client installer (prototype v0.3)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. The v0.1 installation and SVD workflow were tested on mmred3; v0.2 identity setup was mock-tested, and v0.3 first-entry identity setup, configurable SSH username, authentication and DataLad clone were verified on mmred3. See the [field-trial record](client-installer/VALIDATION.md). Automated Record/Replay remains separate work.
 
 ## Server Installer
 
-The [Apptainer server installer (validation candidate v0.4)](server-installer/README.md) prepares an isolated, rootless Forgejo-aneksajo service. Git and git-annex/DataLad transfer were verified on a real host with v0.2; see the [validation record](server-installer/VALIDATION.md). Fresh v0.3/v0.4 startup and production deployment remain unverified.
+The [Apptainer server installer (validation candidate v0.4)](server-installer/README.md) prepares an isolated, rootless Forgejo-aneksajo service. Git and git-annex/DataLad transfer were verified on a real host with v0.2; see the [validation record](server-installer/VALIDATION.md). v0.4 installation, startup on alternate ports, native JWT key generation, SSH authentication and DataLad clone with client v0.3 were verified on mmred3. Git push and annex transfer were not repeated with these versions; production and cross-site deployment remain unverified.
 
 ## Getting Started
 
