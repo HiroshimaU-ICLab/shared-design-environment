@@ -25,7 +25,11 @@ The following three guides describe how to establish and conduct research collab
 
 ## Client Installer
 
-The [Linux client installer (prototype v0.2)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. It has been validated on a separate client installation on mmred3; see the [field-trial record](client-installer/VALIDATION.md). Forgejo/server setup and automated Record/Replay remain separate work.
+The [Linux client installer (prototype v0.2)](client-installer/README.md) provides a reproducible, rootless, single-user setup using Apptainer and a pinned conda-forge package set. It has been validated on a separate client installation on mmred3; see the [field-trial record](client-installer/VALIDATION.md). Automated Record/Replay remains separate work.
+
+## Server Installer
+
+The [Apptainer server installer (validation candidate v0.3)](server-installer/README.md) prepares an isolated, rootless Forgejo-aneksajo service. Git and git-annex/DataLad transfer were verified on a real host with v0.2; see the [validation record](server-installer/VALIDATION.md). Fresh v0.3 startup and production deployment remain unverified.
 
 ## Getting Started
 
