@@ -1,6 +1,6 @@
-# SDE Server Installer v0.3 (Apptainer, validation candidate)
+# SDE Server Installer v0.4 (Apptainer, validation candidate)
 
-Reuse an existing authorized Forgejo-aneksajo service if available. This package prepares a separate fresh test service; it does not migrate or change the running lab service. Requires Linux, Apptainer, OpenSSL, network access to Codeberg, and an ordinary user. No Docker daemon is required.
+Reuse an existing authorized Forgejo-aneksajo service if available. This package prepares a separate fresh test service; it does not migrate or change the running lab service. Requires Linux, Apptainer, OpenSSL, iproute2 (ss), network access to Codeberg, and an ordinary user. No Docker daemon is required.
 
 ```bash
 bash install.sh --plan
@@ -10,7 +10,7 @@ cd ~/sde-server-test
 ./forgejo.sh web
 ```
 
-The default test binds to loopback only (HTTP 13001, SSH 12223). Check that both ports are free before startup. In another terminal on the server, after the database has initialized, create the first administrator using the native CLI:
+The default test binds to loopback only (HTTP 13001, SSH 12223). The installer checks for listening TCP ports before installation; check again before startup. The prefix must not exist. Ports 3000 and 2222 are permitted if free. --host sets the advertised hostname, not the listen address. In another terminal on the server, after the database has initialized, create the first administrator using the native CLI:
 
 ```bash
 ./forgejo.sh admin user create --help
@@ -34,15 +34,17 @@ systemctl --user start sde-forgejo-test
 
 User systemd availability and persistence after logout depend on the host. Production deployment requires a dedicated service account, administrator-approved systemd configuration, network binding, URL and firewall policy. This candidate does not automate those changes. Never use the existing production directory or ports. If installation fails, inspect the new directory and choose a new prefix for retry; no automatic deletion or overwrite is performed.
 
-## Acceptance gates
+## Installer developer / administrator acceptance gates
 
 1. Verify version, configuration parsing, HTTP and SSH listeners, admin login.
 2. Create a private disposable repository, push and clone over SSH.
 3. Transfer a synthetic >50 MiB file via git-annex using the server's supported annex remote configuration; retrieve from an independent client and compare SHA256. Do not assume clone alone proves annex transfer.
 4. Restart and verify Git and annex content persists. Test backup and restore in a separate directory before hosting real data.
-5. Only after these gates, prepare site-specific production deployment and publish the validated installer.
+5. Only after these gates, qualify the candidate for site-specific production deployment. Public availability does not imply production validation. Ordinary researchers need only verify their authorized research exchange.
 
-## Verified lab workflow
+## Example validation workflow (same-host test)
+
+For a fresh [SDE Client](../client-installer/README.md), specify --host 127.0.0.1 --port 12223 --ssh-user SERVER_OS_USER --web http://localhost:13001, replacing SERVER_OS_USER with the actual OS account. Use the clone URL and authorized endpoint appropriate to your site. The following historical example uses the lab test account; it is not a required user or address.
 
 The SSH username is the server OS account shown in the clone URL (fuji in the lab test), not the Forgejo account (sdeadmin). Create an empty private repository sde-test and register the existing SDE public key in user settings. Inside the SDE client, add a unique alias to /sde/.ssh/config (adjust values for your site; do not duplicate existing aliases):
 
@@ -86,4 +88,4 @@ datalad get test-data.bin
 sha256sum test-data.bin
 ```
 
-Compare hashes. Restart Forgejo and repeat with a fresh receiver directory. The installer now omits JWT_SECRET and LFS_JWT_SECRET to delegate key generation to Forgejo. Fresh startup must verify this change. Do not overwrite existing installations.
+Compare hashes. Restart Forgejo and repeat with a fresh receiver directory. The installer now omits JWT_SECRET and LFS_JWT_SECRET to delegate key generation to Forgejo. Fresh startup must verify this change. v0.4 also replaces lab-specific port and path exclusions with general existing-directory and listening-port checks. Neither v0.3 nor v0.4 has completed a fresh real-host trial. Do not overwrite existing installations.
