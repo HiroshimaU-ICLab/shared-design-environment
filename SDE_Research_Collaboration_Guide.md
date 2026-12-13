@@ -1,6 +1,6 @@
 # SDE — Research Collaboration Guide
 
-Shared Design Environment | International onboarding | Version 0.8, 2026-12-12
+Shared Design Environment | International onboarding | Version 0.9, 2026-12-13
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Reduce Time-to-Goal and total research effort by making existing research capabi
 
 1. Agree on a research objective, contributions and sharing permissions with the partner. Start with explicitly shareable assets and open tools if restricted exchanges are not authorized.
 2. Select an existing capability relevant to that objective from the catalogs or published resources. Exchange its repository link, revision, required environment and evaluation criteria.
-3. Prepare only the local tools and access required to retrieve and use it. Follow the Technical Integration Guide and, for IC design, the application guide.
+3. Prepare only the local tools and access required to retrieve and use it. Reuse existing installations and approved repository services. If clients are missing, consider the [Client Installer](client-installer/README.md); if a new self-hosted service is necessary, consider the [Server Installer](server-installer/README.md) for an isolated test deployment. Follow the Technical Integration Guide for selection and validation status and, for IC design, the application guide.
 4. For executable process exchange, independently replay and review the relevant process. For authorized result or model exchange, review the available validation evidence and verify suitability for the intended use; do not claim independent replay of the originating process.
 5. Reuse or combine the capability for the actual research objective. Reuse unchanged if sufficient. If refinement is needed, record it and share the authorized new revision for evaluation. Share research outcomes as agreed, without requiring an asset modification.
 6. Register reusable outcomes and assess research progress and total effort. Improve the environment only when actual use reveals a necessary gap.
