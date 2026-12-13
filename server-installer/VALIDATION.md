@@ -19,3 +19,7 @@ Restart itself lacks a confirming startup log. systemd, backup/restore and cross
 ## v0.3 changes
 
 The two JWT hex values decoded to 48 bytes instead of 32; Forgejo logged automatic key generation. Remove these settings and delegate generation to Forgejo. Display OS SSH username in plan and document successful alias workflow. Retain loopback test scope. v0.2 runtime evidence does not validate v0.3. Fresh startup required.
+
+## v0.4 interface and portability change
+
+Removed fixed lab-specific port and directory exclusions. The prefix must be new; installation checks listening TCP ports using ss. The service remains loopback-only. Client v0.3 accepts the SSH username. These changes have been made in source but require fresh target-side validation, including port checks, startup, JWT generation and client-to-server exchange. No production or cross-site validation is claimed.
