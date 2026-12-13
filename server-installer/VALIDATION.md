@@ -22,4 +22,8 @@ The two JWT hex values decoded to 48 bytes instead of 32; Forgejo logged automat
 
 ## v0.4 interface and portability change
 
-Removed fixed lab-specific port and directory exclusions. The prefix must be new; installation checks listening TCP ports using ss. The service remains loopback-only. Client v0.3 accepts the SSH username. These changes have been made in source but require fresh target-side validation, including port checks, startup, JWT generation and client-to-server exchange. No production or cross-site validation is claimed.
+Removed fixed lab-specific port and directory exclusions. The prefix must be new; installation checks listening TCP ports using ss. The service remains loopback-only. Client v0.3 accepts the SSH username. Fresh target-side evidence is recorded below. No production or cross-site validation is claimed.
+
+## v0.4 real-host trial — 2026-12-13 (JST)
+
+Direct GitHub clone on mmred3; plan and install succeeded as ordinary user fuji with new prefix ~/sde-server-test-v04, HTTP 13002 and SSH 12224. Installation reused the cached SIF. Forgejo 17.0.2-git-annex0+gitea-1.22.0 started at 22:05:46 JST. Both omitted JWT settings logged decoded length 0 and automatic key creation at INFO level; SQLite initialization succeeded, HTTP and SSH listened on loopback at the specified ports, and LFS and git-annex were enabled. Admin/key registration and private empty repository creation were followed by successful SSH authentication and DataLad clone from client v0.3 using its automatically generated fuji SSH configuration. The SSH probe also printed "Unable to access repository path"; the subsequent clone returned install(ok). This is a same-host trial. Occupied-port and existing-prefix rejection, fresh image download, JWT persistence after restart, Git push, annex content transfer, systemd, backup/restore and cross-host deployment were not retested with v0.4. Earlier v0.2 transfer evidence remains separate.
