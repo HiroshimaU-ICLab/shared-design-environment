@@ -18,4 +18,8 @@ Local 0.2 checks: Bash syntax passed; mocked Apptainer with real Git and a pre-e
 
 ## 0.3 interface change
 
-The installer now accepts --ssh-user (default git), persists SDE_SSH_USER, and uses it when creating a new SSH configuration. Existing configurations are preserved. The package locks are unchanged. This change is not yet validated on a real host; the 0.1 field trial and 0.2 mock tests do not establish 0.3 execution.
+The installer now accepts --ssh-user (default git), persists SDE_SSH_USER, and uses it when creating a new SSH configuration. Existing configurations are preserved. The package locks are unchanged. The following real-host trial validates the new configuration and SSH clone path.
+
+## v0.3 real-host trial — 2026-12-13 (JST)
+
+On mmred3, the installer was obtained directly from GitHub. Plan reported the new user-owned prefix and workspace and SSH fuji@127.0.0.1:12224. First-entry Git identity prompts were completed and the Apptainer shell opened. The generated /sde/.ssh/config contained HostName 127.0.0.1, User fuji, Port 12224, the generated key path and IdentitiesOnly yes, without manual edits. After public key registration on server v0.4, ssh -T 127.0.0.1 reported successful authentication (also displaying "Unable to access repository path" for the shell-only probe). DataLad clone of the empty private sdeadmin/sde-test repository returned install(ok); empty-repository warnings were expected. This validates the configurable SSH username and clone path on the same host. Git push, annex content transfer, SVD execution and cross-host operation were not repeated with v0.3. The default git username and existing-config preservation were not retested in this trial.
