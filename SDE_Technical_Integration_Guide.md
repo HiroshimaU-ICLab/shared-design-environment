@@ -56,6 +56,18 @@ Use existing data formats and interfaces before designing a new one. For each co
 
 The client packages Git, DataLad, git-annex and uv; it does not install EDA, PDKs or Apptainer. Use the SSH username, host and port from the authorized clone URL. The rootless server may advertise its OS account rather than git. A GitHub repository alone does not provide annex content storage. See the [client validation record](client-installer/VALIDATION.md) and [server validation record](server-installer/VALIDATION.md) for version-specific evidence. Installer acceptance tests are for maintainers/administrators, not mandatory research exercises.
 
+### Establish operational access
+
+The optional installers are one reference implementation, not a required infrastructure configuration. For a new deployment, distinguish the following stages and omit those already satisfied by existing infrastructure:
+
+1. Install the required tools and prepare configuration files.
+2. If a new server is needed, start the service, initialize its database and create authorized accounts using the server README. The installer itself does not start the service.
+3. Establish an institution-approved communication route and verify authentication. The supplied server installer listens on 127.0.0.1 for both HTTP and SSH; it is intended for isolated evaluation. An advertised hostname does not change the listen address. For remote evaluation, use the authorized SSH forwarding procedure in the [server README](server-installer/README.md). Production and inter-institutional connectivity require site-specific approval and configuration; cross-firewall exchange has not yet been validated with these installers.
+4. Retrieve the authorized repository revision and obtain the required annex-managed file content separately where applicable. A successful clone does not establish that annex content is available.
+5. Use the retrieved capability or replay its recorded execution as appropriate to the research objective.
+
+The server test defaults are HTTP 13001 and SSH 12223, whereas the client defaults to SSH port 2222 and username git. For the same-host server test, set the client host to 127.0.0.1, port to 12223, SSH username to the server OS account and web URL to http://localhost:13001/. For forwarded or other approved endpoints, use the actual reachable host and port and the SSH username from the authorized clone URL. Follow the linked installer READMEs rather than assuming matching defaults.
+
 For a new site, prepare the following infrastructure as needed:
 
 1. Select a shareable capability relevant to the objective and its execution environment. Use an existing process or tutorial if suitable; do not build an extra demonstration project.
