@@ -10,19 +10,24 @@ done
 [[ $host =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && $prefix =~ ^/[a-zA-Z0-9_./-]+$ ]] || exit 2
 for p in "$http" "$ssh"; do [[ $p =~ ^[1-9][0-9]{3,4}$ ]] && ((p>=1024 && p<=65535)) || exit 2; done
 [[ $http != "$ssh" ]] || exit 2
-prefix=$(realpath -m "$prefix")
+command -v realpath >/dev/null || { echo 'Missing prerequisite: GNU realpath' >&2; exit 1; }
+[[ ! -e "$prefix" && ! -L "$prefix" ]] || { echo 'Prefix already exists' >&2; exit 2; }
+prefix=$(realpath -m -- "$prefix")
+[[ $prefix =~ ^/[a-zA-Z0-9_./-]+$ ]] || exit 2
 [[ $prefix != / && ! -e "$prefix" && ! -L "$prefix" ]] || exit 2
-printf 'Mode: %s\nPrefix: %s\nImage: %s\nWeb: http://%s:%s/\nSSH: %s@%s:%s\n' "$mode" "$prefix" "$image" "$host" "$http" "$(id -un)" "$host" "$ssh"
-[[ $mode == install ]] || exit 0
+printf 'Mode: %s\nPrefix: %s\nImage: %s\nAdvertised Web: http://%s:%s/\nAdvertised SSH: %s@%s:%s\n' "$mode" "$prefix" "$image" "$host" "$http" "$(id -un)" "$host" "$ssh"
+echo 'Listeners are loopback-only; remote access requires an authorized route.'
+if [[ $mode != install ]]; then echo 'Plan only: arguments and paths checked; remaining prerequisites, ports and connectivity not tested.'; exit 0; fi
 [[ $(id -u) != 0 ]] || { echo 'Run as an ordinary user'; exit 1; }
 command -v apptainer >/dev/null
 command -v openssl >/dev/null
 command -v ss >/dev/null
+listeners=$(ss -H -lnt) || { echo 'Cannot inspect listening TCP ports' >&2; exit 1; }
 for p in "$http" "$ssh"; do
- if ss -H -lnt | awk '{print $4}' | grep -Eq ":${p}$"; then echo "Port already listening: $p" >&2; exit 1; fi
+ if awk -v port="$p" '$4 ~ (":" port "$") {found=1} END {exit !found}' <<< "$listeners"; then echo "Port already listening: $p" >&2; exit 1; fi
 done
 mkdir -m 700 "$prefix" # refuse any existing directory
-mkdir -p "$prefix"/{conf,data,custom,log,work,tmp}
+mkdir -p "$prefix"/{conf,custom,work/data,work/log,tmp}
 apptainer pull "$prefix/forgejo-aneksajo.sif" "docker://$image"
 sha256sum "$prefix/forgejo-aneksajo.sif" > "$prefix/image.sha256"
 cat > "$prefix/conf/app.ini" <<INI
