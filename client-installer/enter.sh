@@ -2,6 +2,7 @@
 set -euo pipefail
 base=$(cd -- "$(dirname -- "$0")" && pwd)
 source "$base/client.conf"
+SDE_SSH_USER=${SDE_SSH_USER:-git}
 umask 077
 mkdir -p "$SDE_USER_DIR"/{workspace,.ssh,.cache/uv/python}
 chmod 700 "$SDE_USER_DIR" "$SDE_USER_DIR/.ssh"
@@ -11,7 +12,7 @@ if [[ ! -f $SDE_USER_DIR/.ssh/id_ed25519_forgejo ]]; then
  cat "$SDE_USER_DIR/.ssh/id_ed25519_forgejo.pub"
 fi
 if [[ ! -e $SDE_USER_DIR/.ssh/config ]]; then
- printf 'Host %s\n  HostName %s\n  User git\n  Port %s\n  IdentityFile /sde/.ssh/id_ed25519_forgejo\n  IdentitiesOnly yes\n' "$SDE_HOST" "$SDE_HOST" "$SDE_PORT" > "$SDE_USER_DIR/.ssh/config"
+ printf 'Host %s\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile /sde/.ssh/id_ed25519_forgejo\n  IdentitiesOnly yes\n' "$SDE_HOST" "$SDE_HOST" "$SDE_SSH_USER" "$SDE_PORT" > "$SDE_USER_DIR/.ssh/config"
 fi
 export APPTAINERENV_PREPEND_PATH=/opt/sde-client/tools/bin
 export APPTAINERENV_UV_CACHE_DIR=/sde/.cache/uv
