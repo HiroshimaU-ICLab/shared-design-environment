@@ -9,14 +9,18 @@ while (($#)); do
 done
 [[ $host =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && $prefix =~ ^/[a-zA-Z0-9_./-]+$ ]] || exit 2
 for p in "$http" "$ssh"; do [[ $p =~ ^[1-9][0-9]{3,4}$ ]] && ((p>=1024 && p<=65535)) || exit 2; done
-[[ $http != "$ssh" && $http != 3000 && $http != 2222 && $ssh != 3000 && $ssh != 2222 ]] || exit 2
+[[ $http != "$ssh" ]] || exit 2
 prefix=$(realpath -m "$prefix")
-[[ $prefix != /home/forgejo-sde && $prefix != /home/forgejo-sde/* && $prefix != / ]] || exit 2
+[[ $prefix != / && ! -e "$prefix" && ! -L "$prefix" ]] || exit 2
 printf 'Mode: %s\nPrefix: %s\nImage: %s\nWeb: http://%s:%s/\nSSH: %s@%s:%s\n' "$mode" "$prefix" "$image" "$host" "$http" "$(id -un)" "$host" "$ssh"
 [[ $mode == install ]] || exit 0
 [[ $(id -u) != 0 ]] || { echo 'Run as an ordinary user'; exit 1; }
 command -v apptainer >/dev/null
 command -v openssl >/dev/null
+command -v ss >/dev/null
+for p in "$http" "$ssh"; do
+ if ss -H -lnt | awk '{print $4}' | grep -Eq ":${p}$"; then echo "Port already listening: $p" >&2; exit 1; fi
+done
 mkdir -m 700 "$prefix" # refuse any existing directory
 mkdir -p "$prefix"/{conf,data,custom,log,work,tmp}
 apptainer pull "$prefix/forgejo-aneksajo.sif" "docker://$image"
