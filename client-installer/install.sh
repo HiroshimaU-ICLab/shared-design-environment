@@ -8,13 +8,21 @@ while (($#)); do
 done
 [[ $prefix = /* && $userdir = /* && $prefix != *:* && $userdir != *:* && $sshuser =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ && $host =~ ^[a-zA-Z0-9.-]+$ && $port =~ ^[0-9]{1,5}$ ]] || { echo 'Specify --host HOST and absolute paths; valid SSH port required.' >&2; exit 2; }
 ((10#$port >= 1 && 10#$port <= 65535)) || exit 2
-[[ $prefix != "$userdir" && $userdir != "$prefix/"* && $prefix != "$userdir/"* ]] || { echo 'Use separate directories.' >&2; exit 2; }
+command -v realpath >/dev/null || { echo 'Missing prerequisite: GNU realpath'; exit 1; }
+# Reject existing paths (including dangling symlinks) before canonicalization.
+[[ ! -e $prefix && ! -L $prefix ]] || { echo 'Install prefix already exists; choose a new prefix (no overwrite).' >&2; exit 1; }
+[[ ! -e $userdir && ! -L $userdir ]] || { echo 'User directory already exists; choose a new directory.' >&2; exit 1; }
+# GNU realpath resolves existing symlink components and normalizes missing paths.
+prefix=$(realpath -m -- "$prefix")
+userdir=$(realpath -m -- "$userdir")
+[[ $prefix != / && $userdir != / && $prefix != *:* && $userdir != *:* && $prefix != "$userdir" && $userdir != "$prefix/"* && $prefix != "$userdir/"* ]] || { echo 'Use separate non-root directories without colons.' >&2; exit 2; }
+[[ ! -e $prefix && ! -L $prefix && ! -e $userdir && ! -L $userdir ]] || { echo 'Resolved directories must not exist.' >&2; exit 1; }
 printf 'Install: %s\nUser workspace: %s\nSSH: %s@%s:%s\nImage: %s\n' "$prefix" "$userdir" "$sshuser" "$host" "$port" "$image"
-((plan == 0)) || exit 0
+if ((plan)); then echo "Plan only: paths checked; platform, remaining prerequisites and connectivity not tested."; exit 0; fi
 [[ $(uname -s) = Linux && $(uname -m) = x86_64 ]] || { echo 'Linux x86_64 required'; exit 1; }
 for cmd in apptainer curl tar; do command -v "$cmd" >/dev/null || { echo "Missing prerequisite: $cmd"; exit 1; }; done
-[[ ! -e $prefix ]] || { echo 'Install prefix already exists; choose a new prefix (no overwrite).'; exit 1; }
-[[ ! -e $userdir ]] || { echo 'User directory already exists; choose a new directory.'; exit 1; }
+[[ ! -e $prefix && ! -L $prefix ]] || { echo 'Install prefix already exists; choose a new prefix (no overwrite).'; exit 1; }
+[[ ! -e $userdir && ! -L $userdir ]] || { echo 'User directory already exists; choose a new directory.'; exit 1; }
 mkdir -p "$prefix/bin" "$prefix/locks"
 trap 'echo "Installation failed; partial files may remain at $prefix. Existing installations were not intentionally modified." >&2' ERR
 cp "$src"/sde-{linux-64.explicit.txt,package-manifest.json} "$prefix/locks/"
