@@ -1,8 +1,8 @@
 # SDE — Technical Integration Guide
 
-Shared Design Environment | Version 0.8 | 2026-12-12
+Shared Design Environment | Version 0.9 | 2026-12-13
 
-Read the [Research Collaboration Guide](SDE_Research_Collaboration_Guide.md) first. This guide explains how existing tools work together. Follow their official documentation for installation and individual operations.
+Read the [Research Collaboration Guide](SDE_Research_Collaboration_Guide.md) first. This guide explains how existing tools work together. Reuse existing installations first. Optional SDE installers combine established tools for supported Linux/Apptainer environments; use official documentation for other environments and individual operations.
 
 ## 1. Architecture
 
@@ -46,11 +46,21 @@ Decide whether an existing capability can be used unchanged, whether several can
 
 Use existing data formats and interfaces before designing a new one. For each connection, identify the producer output and consumer input, format, units, parameter definitions, assumptions, valid range and required environment. Identify which parameters or interfaces may be changed and which constraints must remain satisfied. Put details that cannot fit the catalog in the linked repository README or existing configuration; do not duplicate information already encoded in the files. Check compatibility with a relevant existing input and evaluate the integrated result. Adapt only the incompatible part. A new common schema or adapter is justified only by an actual unresolved research need.
 
+### Choose an installation route
+
+| Existing infrastructure | Action |
+|---|---|
+| Suitable clients and approved repository/content storage | Reuse unchanged; no installer required. |
+| Approved repository/content storage, missing clients | Use the [Client Installer](client-installer/README.md) where supported, or official installation methods. |
+| A new self-hosted service is necessary | Consider the [Server Installer](server-installer/README.md) for an isolated loopback test; arrange site-approved production networking, accounts, backup and service management separately. Install clients only where missing. |
+
+The client packages Git, DataLad, git-annex and uv; it does not install EDA, PDKs or Apptainer. Use the SSH username, host and port from the authorized clone URL. The rootless server may advertise its OS account rather than git. A GitHub repository alone does not provide annex content storage. See the [client validation record](client-installer/VALIDATION.md) and [server validation record](server-installer/VALIDATION.md) for version-specific evidence. Installer acceptance tests are for maintainers/administrators, not mandatory research exercises.
+
 For a new site, prepare the following infrastructure as needed:
 
 1. Select a shareable capability relevant to the objective and its execution environment. Use an existing process or tutorial if suitable; do not build an extra demonstration project.
-2. Prepare a site-owned repository and authorized accounts using the selected hosting documentation. If importing existing history, avoid prepopulating the destination with unrelated commits.
-3. Install the required clients using their official instructions. Record actual versions. On managed hosts, use an approved isolated environment rather than changing the existing EDA installation. Verify mounts, permissions and credentials; isolation of a home directory alone does not establish confidentiality.
+2. Prepare a site-owned repository and authorized accounts using the selected hosting documentation or the optional Server Installer test route where appropriate. If importing existing history, avoid prepopulating the destination with unrelated commits.
+3. Reuse installed clients or use the optional Client Installer; otherwise follow official instructions. Record actual versions. On managed hosts, use an approved isolated environment rather than changing the existing EDA installation. Verify mounts, permissions and credentials; isolation of a home directory alone does not establish confidentiality.
 4. When recorded execution is required, prepare a DataLad dataset. A Git hosting repository is not by itself a DataLad dataset with recorded runs. Create a dataset for new work or use the documented procedure for adding DataLad to an existing Git repository, preserving its history. Consult [DataLad Handbook](https://handbook.datalad.org/en/latest/), Basics 1 (datasets) and 2 (recorded execution).
 5. Decide where each required file will reside. Keep suitable small files in Git; configure accessible annex content storage for annex-managed data. A GitHub push of Git history alone does not publish annex objects. Consult Handbook [8.2 Publishing datasets](https://handbook.datalad.org/en/latest/basics/101-139-hostingservices.html), [8.5 Git LFS special remote on GitHub](https://handbook.datalad.org/en/latest/basics/101-139-gitlfs.html) if applicable, and [8.9 DataLad push](https://handbook.datalad.org/en/latest/basics/101-141-push.html). Check access, quotas, retention and backup for the selected storage.
 6. Use the actual authorized exchange below to confirm authentication, publishing and retrieval. No separate transport exercise is required.
