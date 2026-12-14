@@ -15,11 +15,12 @@ SDE is not a new research management platform. It connects existing research env
 
 ## Documentation
 
-The following three guides describe how to establish and conduct research collaboration using SDE.
+The following guides describe how to establish, use and conduct research collaboration using SDE.
 
 | Guide | Description |
 | --- | --- |
 | [Research Collaboration Guide](SDE_Research_Collaboration_Guide.md) | Research principles, collaboration workflow, and Quick Start. Start here. |
+| [User Guide](SDE_User_Guide.md) | Daily research operations in an established SDE environment: retrieve, replay, record, publish and exchange assets. |
 | [Technical Integration Guide](SDE_Technical_Integration_Guide.md) | Technical architecture, research asset exchange, process recording, replay, and verification. |
 | [Application Guide for Open-Source IC Design](SDE_Application_Guide_for_Open_Source_IC_Design.md) | Practical application to IC design, including open-source and commercial EDA environments. |
 
@@ -41,7 +42,7 @@ Choose the minimum installation route:
 - If clients are missing, use the optional Client Installer or supported official installation methods.
 - If a new self-hosted service is necessary, use the Server Installer for isolated evaluation; production networking and service management require site-specific configuration. Install clients only if needed.
 
-Neither installer installs EDA or PDKs, and automated Record/Replay is separate work. Begin with the Research Collaboration Guide and use the Technical Integration Guide for technical choices. Improve the environment only when actual research reveals a necessary gap.
+Neither installer installs EDA or PDKs, and automated Record/Replay is separate work. Begin with the Research Collaboration Guide and use the User Guide for daily operations and the Technical Integration Guide for technical choices. Improve the environment only when actual research reveals a necessary gap.
 
 ## Current Version
 
