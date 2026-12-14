@@ -83,7 +83,7 @@ git status --short
 datalad -f json_pp rerun --report --onto= --branch=verify-run RUN_COMMIT
 ```
 
-Review the reported command, inputs, outputs and starting revision. Inspect the implementation and any external dependencies before execution. If the working tree is not clean, resolve that first. Use an unused branch name in both commands. Once the required environment and authorized inputs are available and the preview is acceptable, execute separately:
+Report mode previews the rerun without executing the recorded command or creating the verification branch. Review the reported command, inputs, outputs and starting revision. Inspect the implementation and any external dependencies before execution. If the working tree is not clean, resolve that first. Use an unused branch name in both commands. Once the required environment and authorized inputs are available and the preview is acceptable, execute separately:
 
 ```bash
 datalad rerun --onto= --branch=verify-run RUN_COMMIT
@@ -149,7 +149,7 @@ For a DataLad dataset with a configured annex-capable publication destination, t
 datalad push --to origin
 ```
 
-This is an official DataLad operation, not a newly validated SDE wrapper. Follow your site's configured publication dependencies and data-selection policy. For the Forgejo-aneksajo reference service, the explicit Git/annex transfer sequence used in the earlier same-host trial is also documented in the [server README](server-installer/README.md). A Git-only hosting service may require a separate annex content remote. See [DataLad push](https://handbook.datalad.org/en/latest/basics/101-141-push.html).
+This is an official DataLad operation, not a newly validated SDE wrapper. The annex content selected for transfer depends on the destination configuration and data-selection policy. Follow your site's configured publication dependencies and verify that all required content is available to the receiving site. For the Forgejo-aneksajo reference service, the explicit Git/annex transfer sequence used in the earlier same-host trial is also documented in the [server README](server-installer/README.md). A Git-only hosting service may require a separate annex content remote. See [DataLad push](https://handbook.datalad.org/en/latest/basics/101-141-push.html).
 
 Check publication results and verify that a receiving workspace can retrieve the required content. For an annex-managed file, `git annex whereis input/data.csv` reports recorded content locations; actual retrieval verifies accessibility. Do not treat a successful Git push as proof of data transfer.
 
