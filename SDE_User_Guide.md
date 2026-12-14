@@ -24,13 +24,13 @@ git --version
 datalad --version
 ```
 
-The default container workspace is /sde/workspace. Files there persist in the configured host user directory. Run the remaining terminal examples inside this shell, or in your existing compatible environment. EDA tools may require a separate approved execution environment.
+The default container workspace is /sde/workspace. Replace /sde/workspace in the examples below with your actual workspace path when using another environment. Files there persist in the configured host user directory. Run the remaining terminal examples inside this shell, or in your existing compatible environment. EDA tools may require a separate approved execution environment.
 
 To leave the container shell, type `exit`. To resume, enter again and change to your existing project directory; do not clone it again.
 
 ## 2. Find a capability
 
-Open your site's authorized asset or process catalog in the browser. Search by research function, not just project name. Review inputs, outputs, technology, tools, validation and limitations. Follow the repository link for an asset or the execution-commit link for a recorded process. Obtain the clone URL, required revision and evaluation instructions.
+Use your site's existing authorized asset or process catalog, repository index or other discovery mechanism. SDE does not require a new catalog system. Search by research function, not just project name. Review inputs, outputs, technology, tools, validation and limitations. Follow the repository link for an asset or the execution-commit link for a recorded process. Obtain the clone URL, required revision and evaluation instructions.
 
 If a suitable capability already exists, reuse it. If several capabilities meet different parts of the objective, combine them after checking their interfaces. Do not download unrelated datasets or install unrelated tools.
 
@@ -75,15 +75,21 @@ For a Python project with an existing pyproject.toml and uv.lock, use the reposi
 uv run --locked python analysis.py
 ```
 
-For a DataLad run record, inspect the exact run commit and its inputs and command before execution:
+For a DataLad run record, replace RUN_COMMIT with the actual recorded execution commit. In a fresh clone with a clean working tree, inspect the record and preview the replay from the original run's parent revision:
 
 ```bash
 git show --no-patch RUN_COMMIT
 git status --short
-datalad rerun RUN_COMMIT
+datalad -f json_pp rerun --report --onto= --branch=verify-run RUN_COMMIT
 ```
 
-Replace RUN_COMMIT with the actual recorded execution commit. Replay from the documented revision with a clean working tree and compatible environment. Rerun executes the recorded command in the selected dataset state; it does not automatically restore external tools or guarantee that a changed script is the original script. Do not run unreviewed commands. See [DataLad rerun](https://handbook.datalad.org/en/latest/basics/101-109-rerun.html).
+Review the reported command, inputs, outputs and starting revision. Inspect the implementation and any external dependencies before execution. If the working tree is not clean, resolve that first. Use an unused branch name in both commands. Once the required environment and authorized inputs are available and the preview is acceptable, execute separately:
+
+```bash
+datalad rerun --onto= --branch=verify-run RUN_COMMIT
+```
+
+For this single-run example, the empty --onto value selects the parent of the recorded run commit, and --branch creates a separate verification branch. Without --onto, rerun normally starts at the current HEAD; use that route only when intentionally evaluating the recorded command against the current project state. The --onto option does not restore subdataset working trees; establish their required revisions separately if applicable. Rerun does not restore external tools or PDKs. Do not run unreviewed commands. See the [DataLad rerun command reference](https://docs.datalad.org/en/stable/generated/man/datalad-rerun.html) and [DataLad rerun tutorial](https://handbook.datalad.org/en/latest/basics/101-109-rerun.html).
 
 Compare regenerated results with the preserved reference using the project's existing comparison procedure and tolerances. Record the actual revision, conditions, result and discrepancies. An exit code of zero alone does not establish numerical agreement or scientific validity.
 
@@ -115,7 +121,7 @@ datalad run -m "Evaluate the research objective" -i input/data.csv -i analysis.p
 git log -1
 ```
 
-For other research software, substitute the actual supported command. A saved layout or result is a reusable asset but is not by itself a recorded execution. Record meaningful executions; do not record every debugging attempt by default.
+The analysis command must generate the declared output and create any required parent directories if they do not already exist. Verify that the recorded output was produced by the executed command. For other research software, substitute the actual supported command. A saved layout or result is a reusable asset but is not by itself a recorded execution. Record meaningful executions; do not record every debugging attempt by default.
 
 See [DataLad input and output](https://handbook.datalad.org/en/latest/basics/101-110-run2.html). Automated SDE Record/Replay wrappers are separate work and are not assumed here.
 
@@ -147,7 +153,7 @@ This is an official DataLad operation, not a newly validated SDE wrapper. Follow
 
 Check publication results and verify that a receiving workspace can retrieve the required content. For an annex-managed file, `git annex whereis input/data.csv` reports recorded content locations; actual retrieval verifies accessibility. Do not treat a successful Git push as proof of data transfer.
 
-Register the reusable outcome in the existing authorized catalog. Use the Asset Catalog for a reusable capability and the Process Catalog for a recorded execution, linking to the repository or exact execution commit respectively. Include the existing figure, evaluation, limitations and reused assets as applicable. See section 6 of the [Technical Integration Guide](SDE_Technical_Integration_Guide.md#6-register-reusable-research-capabilities).
+Register the reusable outcome in the existing authorized catalog or agreed discovery mechanism. Use the Asset Catalog for a reusable capability and the Process Catalog for a recorded execution, linking to the repository or exact execution commit respectively. Include the existing figure, evaluation, limitations and reused assets as applicable. See section 6 of the [Technical Integration Guide](SDE_Technical_Integration_Guide.md#6-register-reusable-research-capabilities).
 
 ## 7. Update an existing capability
 
@@ -156,7 +162,11 @@ If the existing capability meets your objective, no modification is required. Ot
 ```bash
 git status --short
 git switch -c improvement
-# Make the required changes using your existing research tools.
+```
+
+Make the required changes using your existing research tools. When the changes are ready, save them:
+
+```bash
 datalad save -m "Describe the necessary improvement" analysis.py README.md
 ```
 
